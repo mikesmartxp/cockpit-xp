@@ -86,7 +86,8 @@ Kläre dabei (mit sinnvollen Vorgaben, nur nachfragen, wenn unklar):
 - **Schrift:** Cockpit kann nur installierte Schriften nutzen. Für Screens, die weitergegeben werden, nur Schriften, die auf
   **jedem** Windows-PC vorhanden sind (z. B. Bahnschrift, Impact, Arial, Arial Black, Segoe UI, Tahoma, Verdana, Trebuchet MS).
   Andere Schriften nur, wenn der Kunde sie installiert hat. **Genau vermessen** sind bisher nur Bahnschrift und Impact
-  (Teil B, Regel 5). Bei anderen Schriften den Kunden darauf hinweisen, dass nach dem ersten Test evtl. nachjustiert werden muss.
+  (Teil B, Regel 5). Schmale Schnitte gehen als eigene Namen: `ft="Bahnschrift Condensed"` und
+  `ft="Bahnschrift SemiBold Condensed"` (getestet, Faktor wie Bahnschrift). Bei anderen Schriften den Kunden darauf hinweisen, dass nach dem ersten Test evtl. nachjustiert werden muss.
 
 **Startampel** (am Ende von Schritt 4 fragen):
 **„Möchtest du die normale Startampel von Cockpit nutzen oder eine eigene im Design deines Bildschirms?“**
@@ -121,7 +122,7 @@ die Vorschau ansehen, selbst prüfen (Teil G) und dem Kunden das Ergebnis mit Te
 4. **Der Platzhalter-Text zwischen den Tags bestimmt die Feldbreite.** Cockpit misst ihn in der eingestellten Schrift,
    längere Werte werden **abgeschnitten**. Immer den **längsten erwarteten Wert** nehmen:
    `88,888` (Zeit), `999` (Runden), `Vorname Nachname1` (Name), `Rennen: 999 Runden / 999 Min (Startampel)` (Rennmodus),
-   für `rennbahn` 40 Zeichen. `len="0"` lassen.
+   für `rennbahn` 40 Zeichen, für `rennzeit` `999:99` (`99:99` war zu eng). `len="0"` lassen.
 5. **Schriftgröße:** `fh` ist die Zellenhöhe, nicht die Buchstabengröße. Cockpit zeichnet **Bahnschrift mit 0,787 × fh**
    und **Impact mit 0,753 × fh** (gemessen). Wer rechtsbündig oder zentriert setzt, misst die Platzhalterbreite in genau dieser
    Größe (der Baustein in Teil F macht das). Für **andere Schriften** ist der Faktor nicht gemessen und lässt sich nicht aus der
@@ -136,6 +137,9 @@ die Vorschau ansehen, selbst prüfen (Teil G) und dem Kunden das Ergebnis mit Te
    fest nach Spur) und **alle Zeilen `sort="0"`**, `nr` = Zeile 1…n. Dann bleiben Balken, Bilder und Symbole beim richtigen Fahrer.
    **Nichts fest an Zeile 1 binden** (z. B. keine goldene Fläche für den Führenden im Hintergrund, Fahrer können fixiert sein).
    Den Führenden zeigt man mit **`sort="1" nr="1"`** (z. B. „FÜHRT: Name“ im Kopf).
+   **Zeilen fest nach Spur:** `fahrerposfix="1"` (Zeile n = Spur n). Eine Rangliste daneben dann mit `sort="1"`, `nr` = Platz;
+   `sort="1"` wirkt auch bei `box` (`slotcolorbg`), `bildnation` und `symbole_einaus` (getestet).
+   **`nr="-1"`** = der Fahrer mit der schnellsten Runde (z. B. `fahrer` + `schnellsterunde` für „Schnellste Runde: Name“).
 10. **Training/Quali** nach schnellster Runde sortieren: `sorttraining="1"` in `<dim>`.
 11. **Globale Werte** (`rennmodus`, `rennzeit`, `status`, `rennbahn`, `bahnrekord`) mit `nr="0"`.
     **`restrunden` ist ein Fahrerwert**: für den Führenden `nr="1" sort="1"` (mit `nr="0"` bleibt es leer).
@@ -143,7 +147,7 @@ die Vorschau ansehen, selbst prüfen (Teil G) und dem Kunden das Ergebnis mit Te
     PNGs. Fehlt ein Fahrerbild, zeigt Cockpit einen Platzhalter, ein fehlendes Fahrzeugbild bleibt leer.
 13. **Symbole** (`symbole_einaus`) liegen **hinter** einem `progressbar` an derselben Stelle. Nicht überlappen lassen.
     Ein- und Aus-Ereignis müssen zusammenpassen (beide fahrerbezogen mit `nr` = Zeile, oder beide global mit `nr="0"`).
-14. **Strafbalken `strafe2`** ist ohne Strafe unsichtbar und braucht Platz (mind. ca. 236×50 px).
+14. **Strafbalken `strafe2`** ist ohne Strafe unsichtbar und braucht Platz (mind. ca. 236×46 px, bei 46 px Höhe noch beide Textzeilen).
     `opt1c` = Textfarbe im Balken: auf hellem Grund dunkel, auf dunklem Grund Weiß.
 15. **Erlaubte Variablen:** nur die aus Teil D (stammen aus dem Cockpit-XP-Wiki). **Nicht verwenden:** AddOn-Variablen
     (`addonvariable`, `addonbar`, `bildueberaddon`), Urkunden-Variablen (`crdurchgang`, `crfahrer`, `crname`, `crplatz`,
@@ -307,7 +311,7 @@ zählt (z. B. `tankStopps`, `tankmVolt`; das Wiki schreibt manche Tank-Variablen
 | `rundenzeitlauf` | laufende Rundenzeit, sobald die Sicherheitsrundenzeit erreicht ist |
 | `schnellsterunde` | eigene schnellste Runde |
 | `schnellsterunderd` | in welcher Runde die schnellste gefahren wurde |
-| `histrundenzeit` | frühere Rundenzeiten (max. 20), `mst` = Runden zurück (`1` = letzte, `2–5` = davor); `option`: `Z#` Zeit, `R#` Rundennummer, `S` davor = aufsteigend sortiert |
+| `histrundenzeit` | frühere Rundenzeiten (max. 20), `mst` = Runden zurück (`1` = letzte, `2–5` = davor, bis `20` getestet); `option`: `Z#` Zeit, `R#` Rundennummer, `S` davor = aufsteigend sortiert (`SZ#`/`SR#` mit `mst` 1–10 ergibt eine Top 10 der letzten 20 Runden, getestet) |
 | `durchschnrundenzeit` | durchschnittliche Rundenzeit |
 | `fahrzeit` | addierte Fahrzeit (nur bei Start/Ziel aktualisiert) |
 | `gefahrenestrecke` | gefahrene Strecke in km |
