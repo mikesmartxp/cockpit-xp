@@ -108,9 +108,20 @@ Jedes Auto enthält die Renndaten **und** die Fahrerfelder seines Slots (Fahrerf
 | `abstandrundefuehrenden`, `abstandrundevordermann` | Zahl / `null` | Rundendifferenz |
 | `tankstand` | Zahl / `null` | Prozent, 0–100 |
 | `tankenaktiviert` | Boolean | Auto ist in der Box |
-| `strafstand`, `strafdauer` | Zahl / `null` | |
-| `strafart` | String / `null` | |
+| `strafstand`, `strafdauer` | Zahl / `null` | Einheit je nach `strafart`, siehe unten |
+| `strafart` | String / `null` | z. B. `Boxengassestrafe Runden`, `Boxengassestrafe Wartezeit`, `Rundenstrafe`, `Zeitstrafe` |
 | `strafeAktiv` | Boolean | Strafe laut `strafart`, `strafdauer` oder `strafstand` aktiv |
+
+Einheit und Zählrichtung von `strafdauer` und `strafstand` hängen von `strafart` ab (im Live-Test mit Cockpit-XP geprüft):
+
+| `strafart` | `strafdauer` | `strafstand` |
+|---|---|---|
+| `Boxengassestrafe Runden` | Runden, in denen in die Box gefahren werden muss | gefahrene Runden, zählt hoch (0 → `strafdauer`) |
+| `Rundenstrafe` | Runden | gefahrene Strafrunden, zählt hoch |
+| `Zeitstrafe` | Millisekunden (5000 = 5 s) | Restzeit in ms, zählt runter (5000 → 0) |
+| `Boxengassestrafe Wartezeit` | Zehntelsekunden (50 = 5 s) | bereits gewartete ms, zählt hoch (0 → `strafdauer` × 100) |
+
+Eine Boxengassenstrafe beginnt als `Boxengassestrafe Runden` und wechselt in der Box zu `Boxengassestrafe Wartezeit`. Restzeit der Wartezeit in ms: `strafdauer * 100 - strafstand`.
 
 Unbekannte, neue API-Felder werden unverändert durchgereicht.
 
