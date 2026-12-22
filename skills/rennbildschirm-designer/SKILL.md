@@ -56,7 +56,7 @@ etwa 6–8 Werte je Zeile gut lesbar.
 | Abstände | zum Führenden, zum Vordermann | `abstand`, `abstandvordermann` |
 | Differenzen | ± zur Vorrunde, Rückstand auf Bestzeit | `diffletzterunde`, `diffschnellsterunde` |
 | Historie | Ø-Runde, die letzten 4 Runden | `durchschnrundenzeit`, `histrundenzeit` |
-| **Zwischenzeiten / Sektoren** | Sektor 1–3, Zwischenzeit 1–8, optimale Runde | `sektorzeit`, `zwischenzeit`, `bestzeitsektorsum` |
+| **Zwischenzeiten / Sektoren** | Sektor 1–8, Zwischenzeit 1–8, optimale Runde | `sektorzeit`, `zwischenzeit`, `bestzeitsektorsum` |
 | Geschwindigkeit | Topspeed, Ø-Geschwindigkeit | `topspeed`, `durchv` |
 | **Tank / Box** | Tankbalken, Tank %, Box-Symbol, Anzahl Stopps | `tankbar`, `tank1000`, `symbole_einaus` 32/33, `tankStopps` |
 | **Strafen** | Strafbalken mit Text, Zeitstrafe, Strafpunkte | `progressbar typ="strafe2"`, `zeitstrafe`, `strafpunktefahrer` |
@@ -215,7 +215,7 @@ möchte, als `<text>` in die XML.
 | `nr` | `1…n` = Zeile (bei `sort="0"`) bzw. Platz (bei `sort="1"`), `0` = globaler Wert, `-3` = aktueller Fahrer bei Quali auf einer Spur |
 | `sort` | `0` = `nr` ist eine Zeile, `1` = `nr` ist ein Platz der Rangliste (nur für zusätzliche Ranglisten, z. B. „Führt“) |
 | `nks` | Nachkommastellen (Zeiten `3`, Abstand `2`, Rennzeit `0` → `99:99`) |
-| `mst` | Messstelle: Sektor 1–3, Zwischenzeit 1–8, Topspeed-Messpunkt; bei `histrundenzeit` Runden zurück (`1` = letzte, `2–5` = davor) |
+| `mst` | Messstelle: Sektor, Zwischenzeit und Topspeed je 1–8; bei `histrundenzeit` Runden zurück (`1` = letzte, `2–5` = davor) |
 | `prefix` / `post` | Text davor/danach, z. B. `prefix="Spur "`, `post=" %"`. Der Platzhalter enthält beides mit (`Spur 9`, `100 %`) |
 | `fc` / `fcn` | Schriftfarbe / Farbe für den besten Wert aller Fahrer |
 | `fdc` | ohne Wirkung, immer `000000FF` |
@@ -351,7 +351,7 @@ zählt (z. B. `tankStopps`, `tankmVolt`; das Wiki schreibt manche Tank-Variablen
 | `rundenrekordfz`, `rundenrekordfzdatum` | eigene schnellste Runde mit diesem Fahrzeug (spurunabhängig) und Datum |
 | `fahrzeugrekordabsolut`, `fahrzeugrekordabsolutfahrer` | schnellste Runde, die je mit diesem Fahrzeug gefahren wurde, und ihr Fahrer |
 | `slotrekord`, `slotrekordfahrer`, `slotrekordfahrzeug`, `slotrekorddatum` | Spurrekord: Zeit, Fahrer, Fahrzeug, Datum |
-| `persslotrekord`, `persslotrekordfz` | persönlicher Spurrekord des Fahrers und Fahrzeug dazu |
+| `persslotrekord`, `persslotrekordfz` | persönlicher Spurrekord des Fahrers (Zeit), unabhängig vom Fahrzeug bzw. mit diesem Fahrzeug |
 | `sektorrekord`, `sektorrekordfahrer` | Sektorrekord und Halter |
 
 ### Sektoren und Zwischenzeiten (alle mit `mst`)
